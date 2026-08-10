@@ -99,7 +99,34 @@ function App() {
                 </div>
                 <div className="leading-tight text-lg flex text-desc mb-3">
                   <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Ora: 09:00 - 22:00
+                   Oricând
+                </div>
+              </div>
+            </div>
+          </div>
+        </SwiperSlide>
+        <SwiperSlide>
+          <div className="flex justify-center items-center h-72 ">
+            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
+              <Image
+                src={dumbbells3}
+                className="object-cover rounded-lg opacity-75  -z-10"
+                alt=""
+                layout="fill"
+                objectFit="cover"
+              />
+              <div className="font-semibold py-6 px-8">
+                <p className="text-white">Suprem 6</p>
+                <p className="font-bold text-5xl text-white mb-4 mt-4">
+                  2200 Lei
+                </p>
+                <div className="leading-tight text-lg flex text-desc mb-3">
+                  <GiCheckMark className="mr-2 leading-tight h-5" />6 luni
+                  nelimitat
+                </div>
+                <div className="leading-tight text-lg flex text-desc mb-3">
+                  <GiCheckMark className="mr-2 leading-tight h-5" />
+                  Oricând
                 </div>
               </div>
             </div>
@@ -187,33 +214,7 @@ function App() {
             </div>
           </div>
         </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells3}
-                className="object-cover rounded-lg opacity-75  -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Suprem 6</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  2200 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />6 luni
-                  nelimitat
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
+        
         <SwiperSlide>
           <div className="flex justify-center items-center h-72 ">
             <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
