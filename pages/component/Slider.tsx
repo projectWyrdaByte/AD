@@ -30,7 +30,7 @@ function App() {
         centeredSlides={true}
         loop={false}
         slidesPerView={"auto"}
-        initialSlide={5}
+        initialSlide={4}
         coverflowEffect={{
           rotate: 10,
           stretch: 60,
