@@ -89,36 +89,9 @@ function App() {
                 objectFit="cover"
               />
               <div className="font-semibold py-6 px-8">
-                <p className="text-white">OptimumFit</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  250 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Abonament lunar 8 ședințe
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Ora: 09:00 - 16:00
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells}
-                className="object-cover rounded-lg opacity-95 -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
                 <p className="text-white">PrimeFit</p>
                 <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  330 Lei
+                  350 Lei
                 </p>
                 <div className="leading-tight text-lg flex text-desc mb-3">
                   <GiCheckMark className="mr-2 leading-tight h-5" />
@@ -127,33 +100,6 @@ function App() {
                 <div className="leading-tight text-lg flex text-desc mb-3">
                   <GiCheckMark className="mr-2 leading-tight h-5" />
                   Ora: 09:00 - 22:00
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells}
-                className="object-cover rounded-lg opacity-95 -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Premier</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  330 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Abonament lunar 12 ședințe
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Ora: 09:00 - 16:00
                 </div>
               </div>
             </div>
@@ -172,7 +118,7 @@ function App() {
               <div className="font-semibold py-6 px-8">
                 <p className="text-white">Cel mai POPULAR #2</p>
                 <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  450 Lei
+                  500 Lei
                 </p>
                 <div className="leading-tight text-lg flex text-desc mb-3">
                   <GiCheckMark className="mr-2 leading-tight h-5" />
@@ -199,7 +145,7 @@ function App() {
               <div className="font-semibold py-6 px-8">
                 <p className="text-white">Cel mai POPULAR #1</p>
                 <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  390 Lei
+                  450 Lei
                 </p>
                 <div className="leading-tight text-lg flex text-desc mb-3">
                   <GiCheckMark className="mr-2 leading-tight h-5" />
