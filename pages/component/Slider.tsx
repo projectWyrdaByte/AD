@@ -178,6 +178,7 @@ function App() {
                   <GiCheckMark className="mr-2 leading-tight h-5" />3 luni
                   nelimitat
                 </div>
+                
                 <div className="leading-tight text-lg flex text-desc mb-3">
                   <GiCheckMark className="mr-2 leading-tight h-5" />
                   Oricând
