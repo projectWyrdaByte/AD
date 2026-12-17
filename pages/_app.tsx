@@ -1,10 +1,29 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import NavBar from "./component/NavBar";
+import Footer from "./component/Footer";
+import { Barlow, Montserrat } from "next/font/google";
 import Head from "next/head";
 import { Analytics } from "@vercel/analytics/react";
+import { useRouter } from "next/router";
+import { useMotion } from "@/lib/motion";
+
+const body = Barlow({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+});
+
+const display = Montserrat({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+});
 
 export default function App({ Component, pageProps }: AppProps) {
+  const { asPath } = useRouter();
+  useMotion(asPath);
+
   return (
     <>
       <Head>
@@ -168,8 +187,13 @@ export default function App({ Component, pageProps }: AppProps) {
           Angajamentul comunității de fitness"
         />
       </Head>
-      <NavBar />
-      <Component {...pageProps} />
+      <div className={`${body.variable} ${display.variable} font-sans`}>
+        <NavBar />
+        <main>
+          <Component {...pageProps} />
+        </main>
+        <Footer />
+      </div>
       <Analytics />
     </>
   );

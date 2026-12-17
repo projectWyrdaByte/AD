@@ -1,304 +1,126 @@
-import React from "react";
+import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import { A11y, Pagination } from "swiper/modules";
 import Image from "next/image";
-import { GiCheckMark } from "react-icons/gi";
+import { LuCheck, LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 import "swiper/css";
-import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
-import "swiper/css/navigation";
 import dumbbells from "../image/dumbbells.jpg";
 import dumbbells2 from "../image/dumbbells2.jpg";
 import dumbbells3 from "../image/dumbbells3.jpg";
 import dumbbells4 from "../image/dumbbells4.jpg";
 
-import { Autoplay, EffectCoverflow } from "swiper/modules";
+const plans = [
+  { name: "SupremeFit", price: 50, detail: "1 singură ședință", image: dumbbells2 },
+  { name: "PrimeFit", price: 350, detail: "Abonament lunar 8 ședințe", image: dumbbells },
+  { name: "Suprem 6", price: 2200, detail: "6 luni nelimitat", image: dumbbells3 },
+  { name: "Cel mai POPULAR #2", price: 500, detail: "Abonament lunar nelimitat", image: dumbbells3, popular: true },
+  { name: "Cel mai POPULAR #1", price: 450, detail: "Abonament lunar 12 ședințe", image: dumbbells3, popular: true },
+  { name: "Cel mai POPULAR #3", price: 1200, detail: "3 luni nelimitat", image: dumbbells3, popular: true },
+  { name: "Infinity 12", price: 4000, detail: "12 luni nelimitat", image: dumbbells3 },
+  { name: "Sesiunea Stelară", price: 160, detail: "1 ședință personală", image: dumbbells4 },
+  { name: "FitPass Gold", price: 1700, detail: "12 ședințe personale", image: dumbbells4 },
+];
 
-function App() {
+const arrow =
+  "flex h-12 w-12 items-center justify-center rounded-md border border-line transition-colors duration-200 hover:border-accent disabled:cursor-not-allowed disabled:opacity-30";
+
+function Plans() {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [index, setIndex] = useState(4);
+
   return (
-    <div
-      className="max-w-full py-16 container select-none mt-24"
-      id="Abonamente"
-    >
-      <div className="text-4xl md:text-5xl text-white uppercase tracking-wide font-semibold text-custom p-8">
-        <h1 className="text-center font-bold font-popular">Abonamente</h1>
-      </div>
+    <section id="Abonamente" className="plans scroll-mt-20 py-20 sm:py-28">
+      <div className="shell">
+        <div className="mb-10 flex items-end justify-between gap-4" data-reveal>
+          <div>
+            <p className="eyebrow">A&D Fitness</p>
+            <h2 className="heading">Abonamente</h2>
+          </div>
+          <div className="hidden gap-3 sm:flex">
+            <button
+              type="button"
+              className={arrow}
+              onClick={() => swiper?.slidePrev()}
+              disabled={index === 0}
+              aria-label="Abonamentul anterior"
+            >
+              <LuChevronLeft size={22} />
+            </button>
+            <button
+              type="button"
+              className={arrow}
+              onClick={() => swiper?.slideNext()}
+              disabled={index === plans.length - 1}
+              aria-label="Abonamentul următor"
+            >
+              <LuChevronRight size={22} />
+            </button>
+          </div>
+        </div>
 
-      <Swiper
-        effect={"coverflow"}
-        grabCursor={true}
-        centeredSlides={true}
-        loop={false}
-        slidesPerView={"auto"}
-        initialSlide={4}
-        coverflowEffect={{
-          rotate: 10,
-          stretch: 60,
-          depth: 50,
-          modifier: 2.5,
-        }}
-        pagination={{ el: ".swiper-pagination", clickable: true }}
-        modules={[EffectCoverflow]}
-        breakpoints={{
-          0: {
-            slidesPerView: 1,
-          },
-          420: {
-            slidesPerView: 2,
-          },
-          1024: {
-            slidesPerView: 3,
-          },
-        }}
-      >
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className=" w-3/5 relative flex h-full rounded-lg box-shadow-shadow2">
-              <Image
-                src={dumbbells2}
-                className="object-cover rounded-lg -z-10 opacity-75"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">SupremeFit</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  50 Lei
+        <Swiper
+          modules={[A11y, Pagination]}
+          onSwiper={setSwiper}
+          onSlideChange={(s) => setIndex(s.activeIndex)}
+          grabCursor
+          centeredSlides
+          initialSlide={4}
+          spaceBetween={16}
+          slidesPerView={1.15}
+          pagination={{ clickable: true }}
+          breakpoints={{
+            640: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 3, spaceBetween: 24 },
+          }}
+          className="!pb-12"
+          data-reveal
+        >
+          {plans.map((plan) => (
+            <SwiperSlide key={plan.name} className="!h-auto">
+              <article
+                className={`relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-md border p-7 ${
+                  plan.popular ? "border-accent" : "border-line"
+                }`}
+              >
+                <Image
+                  src={plan.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 90vw"
+                  className="-z-20 object-cover"
+                />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/75 to-black/30" />
+                <h3
+                  className={`mb-auto self-start rounded px-4 py-1.5 text-sm font-semibold ${
+                    plan.popular
+                      ? "bg-gradient-to-r from-brand to-brand2"
+                      : "bg-black/60 backdrop-blur"
+                  }`}
+                >
+                  {plan.name}
+                </h3>
+                <p className="mt-8 font-display text-6xl font-extrabold leading-none tabular-nums">
+                  {plan.price}
+                  <span className="ml-2 text-2xl text-muted">Lei</span>
                 </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />1 singură
-                  ședință
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells}
-                className="object-cover rounded-lg opacity-95 -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">PrimeFit</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  350 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Abonament lunar 8 ședințe
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                   Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells3}
-                className="object-cover rounded-lg opacity-75  -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Suprem 6</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  2200 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />6 luni
-                  nelimitat
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells3}
-                className="object-cover rounded-lg opacity-75  -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Cel mai POPULAR #2</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  500 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Abonament lunar nelimitat
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells3}
-                className="object-cover rounded-lg opacity-75  -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Cel mai POPULAR #1</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  450 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Abonament lunar 12 ședințe
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells3}
-                className="object-cover rounded-lg opacity-75  -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Cel mai POPULAR #3</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  1200 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />3 luni
-                  nelimitat
-                </div>
-                
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells3}
-                className="object-cover rounded-lg opacity-75 -z-10"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Infinity 12</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  4000 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  12 luni nelimitat
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72 ">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells4}
-                className="object-cover rounded-lg -z-10 opacity-70"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">Sesiunea Stelară</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  160 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />1 ședință
-                  personală
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="flex justify-center items-center h-72">
-            <div className="w-3/5 relative flex h-full rounded-lg shadow-md">
-              <Image
-                src={dumbbells4}
-                className="object-cover rounded-lg -z-10 opacity-70"
-                alt=""
-                layout="fill"
-                objectFit="cover"
-              />
-              <div className="font-semibold py-6 px-8">
-                <p className="text-white">FitPass Gold</p>
-                <p className="font-bold text-5xl text-white mb-4 mt-4">
-                  1700 Lei
-                </p>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  12 ședințe personale
-                </div>
-                <div className="leading-tight text-lg flex text-desc mb-3">
-                  <GiCheckMark className="mr-2 leading-tight h-5" />
-                  Oricând
-                </div>
-              </div>
-            </div>
-          </div>
-        </SwiperSlide>
-      </Swiper>
-    </div>
+                <ul className="mt-5 space-y-2 border-t border-white/15 pt-5">
+                  {[plan.detail, "Oricând"].map((item) => (
+                    <li key={item} className="flex items-center gap-3">
+                      <LuCheck className="shrink-0 text-accent" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </section>
   );
 }
 
-export default App;
+export default Plans;
