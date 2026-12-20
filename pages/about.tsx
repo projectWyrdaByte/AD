@@ -2,7 +2,7 @@ import Head from "next/head";
 import Image from "next/image";
 import React from "react";
 import { LuDumbbell, LuShowerHead, LuShieldCheck, LuUserCheck } from "react-icons/lu";
-import ph from "./image/about_ph.png";
+import gym from "@/images/about_gym.jpg";
 
 const features = [
   {
@@ -32,42 +32,36 @@ const About = () => {
     <div>
       <Head>
         <title>Despre Noi - A&D</title>
-        <link rel="icon" href="favicon.ico" />
-        <link rel="shortcut icon" href="logo.png" />
-        <link rel="mask-icon" href="favicon.ico" />
-        <link rel="apple-touch-icon" href="logo.png" />
         <meta
           name="description"
           content="A&D Fitness - Descoperă cine suntem, misiunea noastră și angajamentul pentru sănătate și formă fizică. Cunoaște echipa noastră pasionată și obiectivele noastre în sprijinul unei vieți active și sănătoase."
         />
       </Head>
-      <section className="shell pb-24 pt-32 sm:pt-40">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-          <div data-reveal>
-            <p className="eyebrow">Despre Noi</p>
-            <h1 className="heading">De ce trebuie să alegi A&D</h1>
-          </div>
-          <div
-            className="mx-auto w-4/5 max-w-sm lg:row-span-2 lg:w-full lg:max-w-none"
-            data-reveal
-          >
-            <Image
-              src={ph}
-              alt="Antrenor A&D Fitness"
-              sizes="(min-width: 1024px) 480px, 80vw"
-              priority
-            />
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+      <section className="relative isolate pb-20 lg:pb-0">
+        <div className="absolute inset-x-0 top-0 -z-10 h-[75svh] sm:h-[100svh]">
+          <Image
+            src={gym}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-[35%_0%] sm:object-right-top"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-black/75 to-black/50" />
+        </div>
+        {/* Heading and features sit together, centred in the space below the navbar. */}
+        <div className="shell flex flex-col pt-28 text-center lg:min-h-[100svh] lg:justify-center lg:pb-8 lg:pt-24">
+          <h1 className="heading mb-10 lg:mb-12">De ce trebuie să alegi A&D</h1>
+          <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {features.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="card p-6" data-reveal>
-                <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand2">
-                  <Icon size={24} aria-hidden />
+              <li key={title} className="border-t-4 border-white pt-5">
+                <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-brand">
+                  <Icon size={26} aria-hidden />
                 </span>
-                <h2 className="mb-2 font-display text-xl font-bold uppercase leading-tight">
+                <h2 className="mb-2 font-display text-2xl uppercase leading-tight lg:flex lg:min-h-[3.75rem] lg:items-center lg:justify-center">
                   {title}
                 </h2>
-                <p className="leading-relaxed text-muted">{text}</p>
+                <p className="leading-relaxed text-white/80">{text}</p>
               </li>
             ))}
           </ul>

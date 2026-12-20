@@ -13,7 +13,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #ff4d57;
+    outline: 2px solid #ffe600;
     outline-offset: 3px;
   }
 }
@@ -24,27 +24,19 @@
   }
 
   .heading {
-    @apply font-display text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-4xl lg:text-5xl;
-  }
-
-  .eyebrow {
-    @apply mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent;
+    @apply font-display text-5xl uppercase leading-[1.2] sm:text-6xl sm:leading-[1.2] lg:text-7xl lg:leading-[1.2];
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-md px-7 text-base font-semibold transition duration-200 active:scale-[0.98];
+    @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 px-7 text-base font-semibold transition-colors duration-200;
   }
 
   .btn-primary {
-    @apply btn bg-gradient-to-r from-brand to-brand2 text-white hover:brightness-110;
+    @apply btn bg-brand text-white hover:bg-white hover:text-ink;
   }
 
   .btn-ghost {
-    @apply btn border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white hover:text-ink;
-  }
-
-  .card {
-    @apply rounded-2xl border border-line bg-surface;
+    @apply btn border-2 border-white text-white hover:bg-white hover:text-ink;
   }
 }
 
@@ -64,25 +56,29 @@
 }
 
 /* Hidden until GSAP animates them in (see lib/motion.ts). */
-.motion [data-reveal],
 .motion [data-hero-item] {
   visibility: hidden;
 }
 
 .motion [data-hero-line] {
-  transform: translateY(110%);
+  transform: translateY(125%);
 }
 
-.plans .swiper-pagination-bullet {
-  background: #fff;
-  opacity: 0.3;
+/*
+ * Safety net: lib/motion.ts adds `motion-ready` as soon as GSAP takes over.
+ * If that hasn't happened after 3s (script failed or is very slow), reveal
+ * everything so the headline and buttons are never stuck invisible.
+ */
+.motion:not(.motion-ready) [data-hero-item],
+.motion:not(.motion-ready) [data-hero-line] {
+  animation: motion-fallback 0.6s ease-out 3s forwards;
 }
 
-.plans .swiper-pagination-bullet-active {
-  width: 24px;
-  border-radius: 4px;
-  background: #ff4d57;
-  opacity: 1;
+@keyframes motion-fallback {
+  to {
+    visibility: visible;
+    transform: none;
+  }
 }
 
 dialog::backdrop {

@@ -43,7 +43,7 @@ const Navbar = () => {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
         scrolled || open
-          ? "border-line bg-ink/90 backdrop-blur-md"
+          ? "border-line bg-ink"
           : "border-transparent"
       }`}
     >
@@ -52,16 +52,16 @@ const Navbar = () => {
           <Image src="/logo.png" alt="A&D Fitness" width={72} height={72} priority />
         </Link>
 
-        <ul className="hidden items-center gap-1 rounded-lg border border-white/10 bg-black/30 p-1 backdrop-blur sm:flex">
+        <ul className="hidden items-center gap-2 sm:flex">
           {links.map(({ href, label }) => (
             <li key={href}>
               <Link
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                className={`block rounded-md px-5 py-2.5 font-medium transition-colors duration-200 ${
+                className={`block px-4 py-2.5 text-lg font-semibold transition-colors duration-200 ${
                   pathname === href
-                    ? "bg-white text-ink"
-                    : "text-white hover:bg-white/10"
+                    ? "bg-brand text-white"
+                    : "text-white hover:bg-white hover:text-ink"
                 }`}
               >
                 {label}
@@ -72,7 +72,7 @@ const Navbar = () => {
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-md border border-white/15 sm:hidden"
+          className="flex h-11 w-11 items-center justify-center border-2 border-white sm:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -93,8 +93,8 @@ const Navbar = () => {
                 href={href}
                 onClick={() => setOpen(false)}
                 aria-current={pathname === href ? "page" : undefined}
-                className={`block rounded-md px-5 py-4 font-display text-2xl font-bold uppercase ${
-                  pathname === href ? "bg-surface text-accent" : "text-white"
+                className={`block px-5 py-4 font-display text-3xl uppercase leading-tight ${
+                  pathname === href ? "bg-brand text-white" : "text-white"
                 }`}
               >
                 {label}

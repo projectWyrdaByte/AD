@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./pages/**/*.{js,ts,jsx,tsx,mdx}'],
+  content: ['./pages/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -8,9 +8,9 @@ module.exports = {
         surface: '#141416',
         line: '#26262b',
         muted: '#b4b4bd',
-        accent: '#ff4d57',
-        brand: '#d6202f',
-        brand2: '#b0285f',
+        // Fill colour only, always with white on top: too dark for text or icons on black.
+        brand: '#9b0e18',
+        star: '#ffe600',
       },
       fontFamily: {
         sans: ['var(--font-body)', 'sans-serif'],
